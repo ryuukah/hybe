@@ -1,6 +1,7 @@
 
 /* =====================================================
-   VERTICAL STUDENT ID CARD
+   STUDENT ID CARD
+   CHARCOAL / SILVER DESIGN
    ===================================================== */
 
 * {
@@ -29,7 +30,7 @@ body {
 
   background: #191919;
 
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: Arial, Helvetica, sans-serif;
 
   overflow: hidden;
 }
@@ -44,10 +45,11 @@ body {
   min-height: 100vh;
 
   display: flex;
+
   justify-content: center;
   align-items: center;
 
-  padding: 16px;
+  padding: 45px 16px 16px;
 
   overflow: hidden;
 }
@@ -55,21 +57,22 @@ body {
 
 /* =====================================================
    CARD
-
-   Original dimensions: 360 × 540
-   Vertical aspect ratio: 2:3
    ===================================================== */
 
 .card {
   position: relative;
 
-  width: min(100%, 360px, 64vh);
+  width: min(
+    340px,
+    calc(100vw - 32px),
+    calc((100vh - 65px) * 0.6667)
+  );
 
   aspect-ratio: 2 / 3;
 
-  flex-shrink: 0;
-
   perspective: 1200px;
+
+  flex-shrink: 0;
 
   cursor: pointer;
 
@@ -78,7 +81,7 @@ body {
 
 
 /* =====================================================
-   CARD INNER
+   INNER FLIP CONTAINER
    ===================================================== */
 
 .card__inner {
@@ -100,7 +103,7 @@ body {
 
 
 /* =====================================================
-   CARD FACES
+   BOTH SIDES
    ===================================================== */
 
 .card__face {
@@ -111,19 +114,17 @@ body {
   width: 100%;
   height: 100%;
 
+  border: 2px solid #bcbdbb;
+
+  border-radius: 13px;
+
   overflow: hidden;
-
-  background: #ffffff;
-
-  border: 3px solid #bdbdbd;
-
-  border-radius: 22px;
-
-  box-shadow:
-    0 8px 24px rgba(0, 0, 0, 0.30);
 
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+
+  box-shadow:
+    0 7px 25px rgba(0, 0, 0, 0.3);
 }
 
 
@@ -132,46 +133,164 @@ body {
    ===================================================== */
 
 .card__face--front {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
   transform: rotateY(0deg);
 
   z-index: 2;
+
+  background:
+    linear-gradient(
+      145deg,
+      #f5f5f4,
+      #e5e6e4
+    );
+
+  padding: 20px 19px 15px;
 }
 
 
-/* FRONT IMAGE */
+/* FRONT CONTENT */
 
-.front-image {
-  position: absolute;
+.front-content {
+  width: 100%;
+  height: 100%;
 
-  inset: 12px;
+  display: flex;
 
-  width: calc(100% - 24px);
-  height: calc(100% - 24px);
+  flex-direction: column;
+}
+
+
+/* =====================================================
+   PORTRAIT
+   ===================================================== */
+
+.photo-frame {
+  width: 100%;
+
+  height: 42%;
+
+  flex-shrink: 0;
+
+  background: #ffffff;
+
+  padding: 5px;
+
+  border: 1px solid #c5c6c4;
+}
+
+.portrait {
+  display: block;
+
+  width: 100%;
+  height: 100%;
 
   object-fit: cover;
-
-  border-radius: 12px;
 }
 
 
-/* PINK INNER BORDER */
+/* =====================================================
+   FRONT HEADING
+   ===================================================== */
 
-.card__face--front::after {
-  content: "";
+.front-heading {
+  color: #666865;
 
-  position: absolute;
+  font-size: 10px;
 
-  inset: 8px;
+  letter-spacing: 2px;
 
-  border: 2px solid #edc5d6;
+  font-weight: bold;
 
-  border-radius: 15px;
+  margin-top: 16px;
 
-  pointer-events: none;
+  margin-bottom: 5px;
+
+  flex-shrink: 0;
+}
+
+
+/* =====================================================
+   INFORMATION
+   ===================================================== */
+
+.info {
+  width: 100%;
+
+  flex: 1;
+
+  min-height: 0;
+
+  display: grid;
+
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+}
+
+
+/* INFORMATION ROW */
+
+.item {
+  width: 100%;
+
+  display: grid;
+
+  grid-template-columns: 37% 63%;
+
+  align-items: center;
+
+  border-bottom: 1px solid #bfc0bd;
+
+  gap: 4px;
+
+  min-width: 0;
+}
+
+
+/* LABEL */
+
+.label {
+  color: #616260;
+
+  font-size: 10px;
+
+  font-weight: bold;
+
+  letter-spacing: 0.4px;
+
+  white-space: nowrap;
+}
+
+
+/* VALUE */
+
+.value {
+  color: #252625;
+
+  font-size: 12px;
+
+  min-width: 0;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* =====================================================
+   FRONT FOOTER
+   ===================================================== */
+
+.front-footer {
+  color: #777976;
+
+  font-size: 9px;
+
+  font-weight: bold;
+
+  letter-spacing: 2px;
+
+  text-align: center;
+
+  padding-top: 12px;
+
+  flex-shrink: 0;
 }
 
 
@@ -184,9 +303,23 @@ body {
 
   z-index: 1;
 
-  padding: 5% 6% 12%;
+  background:
+    repeating-linear-gradient(
+      125deg,
+      rgba(255, 255, 255, 0.035) 0px,
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    linear-gradient(
+      155deg,
+      #303230 0%,
+      #525451 37%,
+      #929591 68%,
+      #dedfdb 100%
+    );
 
-  background: #ffffff;
+  padding: 30px 24px;
 }
 
 
@@ -194,151 +327,209 @@ body {
    BACK CONTENT
    ===================================================== */
 
-.id-card {
+.back-content {
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+
+  flex-direction: column;
+
   position: relative;
-
-  z-index: 2;
-
-  width: 100%;
-  height: 100%;
-
-  display: grid;
-
-  grid-template-rows: 42% 1fr;
-
-  gap: 3%;
 }
 
 
 /* =====================================================
-   BACK IMAGE
+   BACK BRAND
    ===================================================== */
 
-.back-photo {
-  display: block;
+.back-brand {
+  color: #f3f3f1;
 
-  width: 100%;
-  height: 100%;
-
-  object-fit: cover;
-
-  background: #f8f6f7;
-
-  border: 2px solid #dddddd;
-
-  padding: 4px;
-}
-
-
-/* =====================================================
-   INFORMATION
-   ===================================================== */
-
-.info {
-  width: 100%;
-  height: 100%;
-
-  display: grid;
-
-  grid-template-rows: repeat(4, minmax(0, 1fr));
-}
-
-
-/* =====================================================
-   INFORMATION ROWS
-   ===================================================== */
-
-.item {
-  width: 100%;
-
-  min-width: 0;
-
-  display: grid;
-
-  grid-template-columns: 38% minmax(0, 1fr);
-
-  align-items: center;
-
-  border-bottom: 1.5px solid #d5d5d5;
-
-  gap: 4px;
-}
-
-
-/* =====================================================
-   LABEL
-   ===================================================== */
-
-.label {
-  color: #555555;
-
-  font-size: clamp(12px, 4.2vw, 16px);
+  font-size: 27px;
 
   font-weight: bold;
 
-  white-space: nowrap;
+  letter-spacing: 4px;
+
+  line-height: 1.25;
+
+  text-align: center;
+
+  margin-top: 25px;
+
+  text-shadow:
+    0 2px 3px rgba(0, 0, 0, 0.2);
 }
 
 
 /* =====================================================
-   VALUE
+   BACK NAME
    ===================================================== */
 
-.value {
-  color: #333333;
+.back-name {
+  color: #242523;
 
-  font-size: clamp(12px, 4vw, 16px);
+  font-size: 24px;
 
-  min-width: 0;
+  font-weight: normal;
 
-  overflow-wrap: anywhere;
-}
+  letter-spacing: 2px;
 
+  text-align: center;
 
-/* PINK NAME */
+  margin-top: auto;
 
-.item:first-child .value {
-  color: #c8789b;
+  margin-bottom: auto;
 }
 
 
 /* =====================================================
-   BOTTOM PINK STRIP
+   BACK BOTTOM
    ===================================================== */
 
-.card__face--back::after {
-  content: "";
+.back-bottom {
+  width: 100%;
 
-  position: absolute;
+  text-align: center;
 
-  left: 0;
-  right: 0;
-  bottom: 0;
-
-  height: 8%;
-
-  background: #edbfd3;
-
-  z-index: 0;
+  margin-bottom: 12px;
 }
 
 
-/* THIN LINE ABOVE PINK STRIP */
-
-.card__face--back::before {
-  content: "";
-
-  position: absolute;
-
-  left: 0;
-  right: 0;
-  bottom: 8%;
+.back-line {
+  width: 55%;
 
   height: 1px;
 
-  background: #e3a9bf;
+  margin: 0 auto 15px;
 
-  z-index: 1;
+  background: rgba(40, 40, 40, 0.35);
+}
+
+
+.back-description {
+  color: #30312f;
+
+  font-size: 10px;
+
+  font-weight: bold;
+
+  letter-spacing: 2px;
+
+  margin-bottom: 8px;
+}
+
+
+.back-school {
+  color: #464744;
+
+  font-size: 9px;
+
+  letter-spacing: 1.5px;
+}
+
+
+/* =====================================================
+   TRANSPARENT ID CLIP
+   ===================================================== */
+
+.clip {
+  position: absolute;
+
+  width: 57px;
+  height: 78px;
+
+  top: -35px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  z-index: 5;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(190, 193, 191, 0.7),
+      rgba(255, 255, 255, 0.8),
+      rgba(190, 193, 191, 0.7)
+    );
+
+  border: 1px solid rgba(170, 173, 171, 0.8);
+
+  border-radius: 7px;
+
+  box-shadow:
+    0 2px 5px rgba(0, 0, 0, 0.15);
+
+  opacity: 0.9;
+
+  pointer-events: none;
+}
+
+
+/* TOP HOLE */
+
+.clip-hole {
+  position: absolute;
+
+  top: 9px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: 15px;
+  height: 15px;
+
+  border-radius: 50%;
+
+  border: 1px solid rgba(150, 153, 151, 0.8);
+
+  background: rgba(255, 255, 255, 0.55);
+}
+
+
+/* METAL RING */
+
+.clip-ring {
+  position: absolute;
+
+  top: 34px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: 24px;
+  height: 24px;
+
+  border-radius: 50%;
+
+  border: 3px double #aeb1af;
+
+  background: rgba(255, 255, 255, 0.6);
+
+  box-shadow:
+    inset 0 0 4px rgba(0, 0, 0, 0.18);
+}
+
+
+/* BOTTOM ATTACHMENT */
+
+.clip-bottom {
+  position: absolute;
+
+  bottom: -3px;
+
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: 38px;
+  height: 10px;
+
+  background: rgba(235, 237, 235, 0.8);
+
+  border-radius: 0 0 5px 5px;
 }
 
 
@@ -348,20 +539,33 @@ body {
 
 @media (max-width: 400px) {
 
-  .card__face {
-    border-radius: 18px;
+  .card__face--front {
+    padding: 16px 14px 12px;
   }
 
-  .card__face--back {
-    padding: 5% 5% 12%;
+  .front-heading {
+    margin-top: 12px;
+    font-size: 9px;
   }
 
   .label {
-    font-size: clamp(11px, 4.2vw, 14px);
+    font-size: 9px;
   }
 
   .value {
-    font-size: clamp(11px, 3.9vw, 14px);
+    font-size: 10px;
+  }
+
+  .front-footer {
+    font-size: 8px;
+  }
+
+  .back-brand {
+    font-size: 23px;
+  }
+
+  .back-name {
+    font-size: 20px;
   }
 
 }
