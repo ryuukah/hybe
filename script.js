@@ -7,12 +7,14 @@ document.addEventListener("DOMContentLoaded", function () {
   if (!card || !inner) return;
 
   function flipCard() {
+
     inner.classList.toggle("is-flipped");
 
     card.setAttribute(
       "aria-pressed",
       inner.classList.contains("is-flipped")
     );
+
   }
 
   card.addEventListener("click", flipCard);
@@ -20,8 +22,10 @@ document.addEventListener("DOMContentLoaded", function () {
   card.addEventListener("keydown", function (event) {
 
     if (event.key === "Enter" || event.key === " ") {
+
       event.preventDefault();
       flipCard();
+
     }
 
   });
