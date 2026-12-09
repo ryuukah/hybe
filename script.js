@@ -22,10 +22,8 @@ document.addEventListener("DOMContentLoaded", function () {
   card.addEventListener("keydown", function (event) {
 
     if (event.key === "Enter" || event.key === " ") {
-
       event.preventDefault();
       flipCard();
-
     }
 
   });
