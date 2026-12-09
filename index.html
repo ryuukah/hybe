@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vertical Student ID</title>
+  <title>Student ID</title>
   <link rel="stylesheet" href="style.css">
 </head>
 
@@ -12,56 +12,107 @@
 
   <main class="stage">
 
-    <div class="card" role="button" tabindex="0"
-         aria-label="Flip student ID card" aria-pressed="false">
+    <div class="card" tabindex="0" role="button"
+         aria-label="Flip student ID card"
+         aria-pressed="false">
+
+      <!-- TRANSPARENT ID CLIP -->
+      <div class="clip">
+        <div class="clip-hole"></div>
+        <div class="clip-ring"></div>
+        <div class="clip-bottom"></div>
+      </div>
 
       <div class="card__inner">
 
-        <!-- FRONT -->
+        <!-- =================================
+             FRONT
+        ================================== -->
+
         <section class="card__face card__face--front">
 
-          <img
-            src="front.jpg"
-            class="front-image"
-            alt="Front card image"
-          >
+          <div class="front-content">
 
-        </section>
+            <!-- PORTRAIT -->
+            <div class="photo-frame">
+              <img
+                src="portrait.jpg"
+                class="portrait"
+                alt="Student portrait"
+              >
+            </div>
 
+            <!-- INFORMATION HEADING -->
+            <div class="front-heading">
+              STUDENT INFORMATION
+            </div>
 
-        <!-- BACK -->
-        <section class="card__face card__face--back">
-
-          <div class="id-card">
-
-            <!-- PHOTO -->
-            <img
-              src="back.jpg"
-              class="back-photo"
-              alt="Student photograph"
-            >
-
-            <!-- INFORMATION -->
+            <!-- STUDENT DETAILS -->
             <div class="info">
 
               <div class="item">
-                <span class="label">Full Name</span>
-                <span class="value">Your Full Name</span>
+                <span class="label">FULL NAME</span>
+                <span class="value">Ryu Castro Soomin</span>
               </div>
 
               <div class="item">
-                <span class="label">Date of Birth</span>
+                <span class="label">DATE OF BIRTH</span>
                 <span class="value">2007 / 02 / 08</span>
               </div>
 
               <div class="item">
-                <span class="label">Department</span>
+                <span class="label">DEPARTMENT</span>
                 <span class="value">IT / 컴퓨팅</span>
               </div>
 
               <div class="item">
-                <span class="label">Year Level</span>
+                <span class="label">YEAR LEVEL</span>
                 <span class="value">Year 5</span>
+              </div>
+
+            </div>
+
+            <!-- FOOTER -->
+            <div class="front-footer">
+              PERFECT 10 ACADEMY
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- =================================
+             BACK
+        ================================== -->
+
+        <section class="card__face card__face--back">
+
+          <div class="back-content">
+
+            <!-- ACADEMY NAME -->
+            <div class="back-brand">
+              PERFECT 10
+              <br>
+              ACADEMY
+            </div>
+
+            <!-- CENTER NAME -->
+            <div class="back-name">
+              RYU SOOMIN
+            </div>
+
+            <!-- BOTTOM INFORMATION -->
+            <div class="back-bottom">
+
+              <div class="back-line"></div>
+
+              <div class="back-description">
+                STUDENT IDENTIFICATION
+              </div>
+
+              <div class="back-school">
+                PERFECT 10 ACADEMY
               </div>
 
             </div>
