@@ -1,0 +1,380 @@
+
+/* =====================================================
+   VERTICAL STUDENT ID CARD
+   ===================================================== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+
+/* =====================================================
+   PAGE
+   ===================================================== */
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+}
+
+html {
+  background: #191919;
+}
+
+body {
+  min-height: 100vh;
+
+  background: #191919;
+
+  font-family: Georgia, "Times New Roman", serif;
+
+  overflow: hidden;
+}
+
+
+/* =====================================================
+   STAGE
+   ===================================================== */
+
+.stage {
+  width: 100%;
+  min-height: 100vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 16px;
+
+  overflow: hidden;
+}
+
+
+/* =====================================================
+   CARD
+
+   Original dimensions: 360 × 540
+   Vertical aspect ratio: 2:3
+   ===================================================== */
+
+.card {
+  position: relative;
+
+  width: min(100%, 360px, 64vh);
+
+  aspect-ratio: 2 / 3;
+
+  flex-shrink: 0;
+
+  perspective: 1200px;
+
+  cursor: pointer;
+
+  outline: none;
+}
+
+
+/* =====================================================
+   CARD INNER
+   ===================================================== */
+
+.card__inner {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  transform-style: preserve-3d;
+
+  transition: transform 0.8s ease;
+}
+
+.card__inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+
+/* =====================================================
+   CARD FACES
+   ===================================================== */
+
+.card__face {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+
+  background: #ffffff;
+
+  border: 3px solid #bdbdbd;
+
+  border-radius: 22px;
+
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.30);
+
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+
+/* =====================================================
+   FRONT
+   ===================================================== */
+
+.card__face--front {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  transform: rotateY(0deg);
+
+  z-index: 2;
+}
+
+
+/* FRONT IMAGE */
+
+.front-image {
+  position: absolute;
+
+  inset: 12px;
+
+  width: calc(100% - 24px);
+  height: calc(100% - 24px);
+
+  object-fit: cover;
+
+  border-radius: 12px;
+}
+
+
+/* PINK INNER BORDER */
+
+.card__face--front::after {
+  content: "";
+
+  position: absolute;
+
+  inset: 8px;
+
+  border: 2px solid #edc5d6;
+
+  border-radius: 15px;
+
+  pointer-events: none;
+}
+
+
+/* =====================================================
+   BACK
+   ===================================================== */
+
+.card__face--back {
+  transform: rotateY(180deg);
+
+  z-index: 1;
+
+  padding: 5% 6% 12%;
+
+  background: #ffffff;
+}
+
+
+/* =====================================================
+   BACK CONTENT
+   ===================================================== */
+
+.id-card {
+  position: relative;
+
+  z-index: 2;
+
+  width: 100%;
+  height: 100%;
+
+  display: grid;
+
+  grid-template-rows: 42% 1fr;
+
+  gap: 3%;
+}
+
+
+/* =====================================================
+   BACK IMAGE
+   ===================================================== */
+
+.back-photo {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  background: #f8f6f7;
+
+  border: 2px solid #dddddd;
+
+  padding: 4px;
+}
+
+
+/* =====================================================
+   INFORMATION
+   ===================================================== */
+
+.info {
+  width: 100%;
+  height: 100%;
+
+  display: grid;
+
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+}
+
+
+/* =====================================================
+   INFORMATION ROWS
+   ===================================================== */
+
+.item {
+  width: 100%;
+
+  min-width: 0;
+
+  display: grid;
+
+  grid-template-columns: 38% minmax(0, 1fr);
+
+  align-items: center;
+
+  border-bottom: 1.5px solid #d5d5d5;
+
+  gap: 4px;
+}
+
+
+/* =====================================================
+   LABEL
+   ===================================================== */
+
+.label {
+  color: #555555;
+
+  font-size: clamp(12px, 4.2vw, 16px);
+
+  font-weight: bold;
+
+  white-space: nowrap;
+}
+
+
+/* =====================================================
+   VALUE
+   ===================================================== */
+
+.value {
+  color: #333333;
+
+  font-size: clamp(12px, 4vw, 16px);
+
+  min-width: 0;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* PINK NAME */
+
+.item:first-child .value {
+  color: #c8789b;
+}
+
+
+/* =====================================================
+   BOTTOM PINK STRIP
+   ===================================================== */
+
+.card__face--back::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  height: 8%;
+
+  background: #edbfd3;
+
+  z-index: 0;
+}
+
+
+/* THIN LINE ABOVE PINK STRIP */
+
+.card__face--back::before {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  right: 0;
+  bottom: 8%;
+
+  height: 1px;
+
+  background: #e3a9bf;
+
+  z-index: 1;
+}
+
+
+/* =====================================================
+   SMALL EMBEDS
+   ===================================================== */
+
+@media (max-width: 400px) {
+
+  .card__face {
+    border-radius: 18px;
+  }
+
+  .card__face--back {
+    padding: 5% 5% 12%;
+  }
+
+  .label {
+    font-size: clamp(11px, 4.2vw, 14px);
+  }
+
+  .value {
+    font-size: clamp(11px, 3.9vw, 14px);
+  }
+
+}
+
+
+/* =====================================================
+   REDUCED MOTION
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .card__inner {
+    transition: none;
+  }
+
+}
