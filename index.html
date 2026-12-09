@@ -16,44 +16,39 @@
          aria-label="Flip student ID card"
          aria-pressed="false">
 
-      <!-- TRANSPARENT ID CLIP -->
-      <div class="clip">
-        <div class="clip-hole"></div>
-        <div class="clip-ring"></div>
-        <div class="clip-bottom"></div>
-      </div>
-
       <div class="card__inner">
 
-        <!-- =================================
-             FRONT
-        ================================== -->
+        <!-- FRONT: ENTIRE IMAGE -->
 
         <section class="card__face card__face--front">
 
-          <div class="front-content">
+          <img
+            src="front.jpg"
+            class="front-image"
+            alt="Student ID front"
+          >
 
-            <!-- PORTRAIT -->
-            <div class="photo-frame">
-              <img
-                src="portrait.jpg"
-                class="portrait"
-                alt="Student portrait"
-              >
+        </section>
+
+
+        <!-- BACK: METALLIC STUDENT INFORMATION -->
+
+        <section class="card__face card__face--back">
+
+          <div class="back-content">
+
+            <div class="back-brand">
+              PERFECT 10
+              <span>ACADEMY</span>
             </div>
 
-            <!-- INFORMATION HEADING -->
-            <div class="front-heading">
-              STUDENT INFORMATION
+            <div class="back-divider"></div>
+
+            <div class="back-name">
+              Ryu Castro Soomin
             </div>
 
-            <!-- STUDENT DETAILS -->
-            <div class="info">
-
-              <div class="item">
-                <span class="label">FULL NAME</span>
-                <span class="value">Ryu Castro Soomin</span>
-              </div>
+            <div class="back-info">
 
               <div class="item">
                 <span class="label">DATE OF BIRTH</span>
@@ -72,49 +67,8 @@
 
             </div>
 
-            <!-- FOOTER -->
-            <div class="front-footer">
-              PERFECT 10 ACADEMY
-            </div>
-
-          </div>
-
-        </section>
-
-
-        <!-- =================================
-             BACK
-        ================================== -->
-
-        <section class="card__face card__face--back">
-
-          <div class="back-content">
-
-            <!-- ACADEMY NAME -->
-            <div class="back-brand">
-              PERFECT 10
-              <br>
-              ACADEMY
-            </div>
-
-            <!-- CENTER NAME -->
-            <div class="back-name">
-              RYU SOOMIN
-            </div>
-
-            <!-- BOTTOM INFORMATION -->
-            <div class="back-bottom">
-
-              <div class="back-line"></div>
-
-              <div class="back-description">
-                STUDENT IDENTIFICATION
-              </div>
-
-              <div class="back-school">
-                PERFECT 10 ACADEMY
-              </div>
-
+            <div class="back-footer">
+              WWW.PERFECT10ACADEMY.COM
             </div>
 
           </div>
