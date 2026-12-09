@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vertical Student ID</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <main class="stage">
+
+    <div class="card" role="button" tabindex="0"
+         aria-label="Flip student ID card" aria-pressed="false">
+
+      <div class="card__inner">
+
+        <!-- FRONT -->
+        <section class="card__face card__face--front">
+
+          <img
+            src="front.jpg"
+            class="front-image"
+            alt="Front card image"
+          >
+
+        </section>
+
+
+        <!-- BACK -->
+        <section class="card__face card__face--back">
+
+          <div class="id-card">
+
+            <!-- PHOTO -->
+            <img
+              src="back.jpg"
+              class="back-photo"
+              alt="Student photograph"
+            >
+
+            <!-- INFORMATION -->
+            <div class="info">
+
+              <div class="item">
+                <span class="label">Full Name</span>
+                <span class="value">Your Full Name</span>
+              </div>
+
+              <div class="item">
+                <span class="label">Date of Birth</span>
+                <span class="value">2007 / 02 / 08</span>
+              </div>
+
+              <div class="item">
+                <span class="label">Department</span>
+                <span class="value">IT / 컴퓨팅</span>
+              </div>
+
+              <div class="item">
+                <span class="label">Year Level</span>
+                <span class="value">Year 5</span>
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
